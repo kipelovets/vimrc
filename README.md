@@ -47,17 +47,10 @@ scoop install python
 |                     |            |      |         |             |            |                                  |
 
 
-# Colors to add
+# Colors
 
-See more at 
-    https://vimcolorschemes.com/
-    https://dotfyle.com/neovim/colorscheme/trending
-
-https://github.com/jacoborus/tender.vim
-https://github.com/bluz71/vim-moonfly-colors
-https://github.com/savq/melange-nvim
-https://github.com/AlexvZyl/nordic.nvim
-https://github.com/ayu-theme/ayu-vim
+https://vimcolorschemes.com/
+https://dotfyle.com/neovim/colorscheme/trending
 
 # Colors evaluation
 

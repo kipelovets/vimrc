@@ -64,6 +64,7 @@ return {
     { 'zenbones-theme/zenbones.nvim',  lazy = false, priority = 1000 },
     { 'wadackel/vim-dogrun',           lazy = false, priority = 1000 },
     { 'sainnhe/sonokai',               lazy = false, priority = 1000 },
+    { 'savq/melange-nvim',             lazy = false, priority = 1000 },
     {
         'jpwol/thorn.nvim',
         lazy = false,
