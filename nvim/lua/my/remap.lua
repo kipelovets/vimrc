@@ -329,6 +329,7 @@ M.setup = function()
     nmap("<leader>vd", function () 
         vim.cmd("put =strftime('%Y-%m-%d')")
     end, "Insert current date YYYY-MM-DD")
+    vmap("<leader>vs", [[c~~<c-r>"~~<esc>]], "Vimwiki: strikethrough")
 
 
     vim.keymap.set("n", "g:", function()

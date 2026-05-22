@@ -111,6 +111,21 @@ return {
             s("@ok", {
                 t("✅")
             }),
+            s("@wait", {
+                t("🚧")
+            }),
+            s("@comm", {
+                t("💬")
+            }),
+            s("@warn", {
+                t("⚠️")
+            }),
+            s("@select", {
+                t("🎯")
+            }),
+            s("@fail", {
+                t("❌️")
+            }),
         })
     end,
     dependencies = {
