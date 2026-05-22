@@ -92,7 +92,8 @@ vim.api.nvim_create_autocmd('LspAttach', {
 -- local lspconfig = require('lspconfig')
 --
 vim.lsp.config('ts_ls', {
-    filetypes = { "typescript", "typescriptreact", "typescript.tsx" },
+    filetypes = { "typescript", "typescriptreact" },
+    root_markers = { 'package.json', 'package-lock.json' }
 })
 vim.lsp.enable('ts_ls')
 
@@ -108,12 +109,13 @@ vim.lsp.config('lua_ls', {
 })
 vim.lsp.enable('lua_ls')
 
-vim.lsp.config('expert', {
-    cmd = { 'expert', '--stdio' },
-    root_markers = { 'mix.exs', '.git' },
-    filetypes = { 'elixir', 'eelixir', 'heex' },
-})
-vim.lsp.enable('expert')
+-- Elixir
+-- vim.lsp.config('expert', {
+--     cmd = { 'expert', '--stdio' },
+--     root_markers = { 'mix.exs', '.git' },
+--     filetypes = { 'elixir', 'eelixir', 'heex' },
+-- })
+-- vim.lsp.enable('expert')
 
 -- lspconfig.pylsp.setup({})
 -- lspconfig.sqlls.setup {
@@ -137,7 +139,9 @@ vim.lsp.enable('phpactor')
 -- lspconfig.bashls.setup {}
 -- lspconfig.terraformls.setup {}
 
-vim.lsp.config('eslint', {})
+vim.lsp.config('eslint', {
+    filetypes = { "typescript", "typescriptreact" },
+})
 vim.lsp.enable('eslint')
 
 -- lspconfig.eslint.setup {}
