@@ -23,7 +23,7 @@ vim.api.nvim_create_user_command('PhpCopyClassName', function()
     local interface = get_node '(interface_declaration name:(name) @ns)'
     local enum = get_node '(enum_declaration name:(name) @ns)'
     local result = ns .. '\\' .. (class ~= "" and class or (interface ~= "" and interface or enum))
-    vim.fn.setreg('"', result)
+    vim.fn.setreg('+', result)
     print("Classname copied: " .. result)
 end, {})
 
