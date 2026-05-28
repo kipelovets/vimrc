@@ -28,6 +28,12 @@ M.setup = function()
     nmap("n", "nzzzv")
     nmap("N", "Nzzzv")
 
+    -- basics
+    vim.keymap.set("n", "<m-j>", "<cmd>m .+1<CR>")
+    vim.keymap.set("n", "<m-k>", "<cmd>m .-2<CR>")
+    vim.keymap.set("i", "<m-j>", "<cmd>m .+1<CR>")
+    vim.keymap.set("i", "<m-k>", "<cmd>m .-2<CR>")
+
     -- paste without replacing the buffer contents
     vim.keymap.set("x", "<leader>p", [["_dP]])
     -- system clipboard
