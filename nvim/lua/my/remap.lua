@@ -29,10 +29,10 @@ M.setup = function()
     nmap("N", "Nzzzv")
 
     -- basics
-    vim.keymap.set("n", "<m-j>", "<cmd>m .+1<CR>")
-    vim.keymap.set("n", "<m-k>", "<cmd>m .-2<CR>")
-    vim.keymap.set("i", "<m-j>", "<cmd>m .+1<CR>")
-    vim.keymap.set("i", "<m-k>", "<cmd>m .-2<CR>")
+    vim.keymap.set("n", "<d-j>", "<cmd>m .+1<cr>")
+    vim.keymap.set("n", "<d-k>", "<cmd>m .-2<cr>")
+    vim.keymap.set("i", "<d-j>", "<cmd>m .+1<cr>")
+    vim.keymap.set("i", "<d-k>", "<cmd>m .-2<cr>")
 
     -- paste without replacing the buffer contents
     vim.keymap.set("x", "<leader>p", [["_dP]])
