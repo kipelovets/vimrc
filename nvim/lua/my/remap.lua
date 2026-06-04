@@ -442,7 +442,7 @@ M.setup = function()
     end)
 
     -- Textobjects: move
-    vim.keymap.set({ "n", "x", "o" }, "]m", function()
+    vim.keymap.set({ "n", "x", "o" }, "<a-down>", function()
         require("nvim-treesitter-textobjects.move").goto_next_start("@function.outer", "textobjects")
     end)
     vim.keymap.set({ "n", "x", "o" }, "]]", function()
@@ -465,7 +465,7 @@ M.setup = function()
         require("nvim-treesitter-textobjects.move").goto_next_end("@class.outer", "textobjects")
     end)
 
-    vim.keymap.set({ "n", "x", "o" }, "[m", function()
+    vim.keymap.set({ "n", "x", "o" }, "<a-up>", function()
         require("nvim-treesitter-textobjects.move").goto_previous_start("@function.outer", "textobjects")
     end)
     vim.keymap.set({ "n", "x", "o" }, "[[", function()
