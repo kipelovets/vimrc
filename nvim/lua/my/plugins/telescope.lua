@@ -42,6 +42,7 @@ return {
                 file_browser = {
                     theme = "ivy",
                     hijack_netrw = true,
+                    git_status = false,
                     mappings = {
                         n = {
                             ["<esc>"] = "close",
