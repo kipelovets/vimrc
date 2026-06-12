@@ -174,6 +174,7 @@ M.setup = function()
     end, "Telescope: find selected text in specific dir / glob pattern")
 
     nmap("<d-f>", builtin.live_grep, "Telescope: find in files")
+    nmap("<leader>ff", builtin.live_grep, "Telescope: find in files")
     vmap("<d-f>", function()
         local utils = require('my.utils')
         local lines = utils.get_visual_selection()
