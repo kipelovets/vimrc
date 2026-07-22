@@ -339,6 +339,9 @@ M.setup = function()
     end, "Insert current date YYYY-MM-DD")
     vmap("<leader>vs", [[c~~<c-r>"~~<esc>]], "Vimwiki: strikethrough")
 
+    nmap("<leader>pm", function()
+        require('my.paste-html').paste_html_as_markdown()
+    end, { desc = "Paste clipboard HTML as Markdown" })
 
     vim.keymap.set("n", "g:", function()
         -- get current buffer and window
