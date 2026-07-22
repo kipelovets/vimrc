@@ -68,61 +68,22 @@ vim.api.nvim_create_autocmd('LspAttach', {
     callback = on_lsp_attach,
 })
 
------------
---
--- Vue/Nuxt
---
------------
 
--- lspconfig.volar.setup {
---     filetypes = { 'typescript', 'javascript', 'javascriptreact', 'typescriptreact', 'vue' },
---     init_options = {
---         vue = {
---             hybridMode = false,
---         },
---     },
--- }
-
------------
---
--- React
---
------------
-
--- local lspconfig = require('lspconfig')
---
+-- TS
 vim.lsp.config('ts_ls', {
     filetypes = { "typescript", "typescriptreact" },
     root_markers = { 'package.json', 'package-lock.json' }
 })
 vim.lsp.enable('ts_ls')
 
------------
---
--- Other languages
---
------------
-
-vim.lsp.config('lua_ls', {
-    cmd = { 'lua-language-server' },
-    filetypes = { 'lua' },
+vim.lsp.config('eslint', {
+    filetypes = { "typescript", "typescriptreact" },
 })
-vim.lsp.enable('lua_ls')
+vim.lsp.enable('eslint')
 
--- Elixir
--- vim.lsp.config('expert', {
---     cmd = { 'expert', '--stdio' },
---     root_markers = { 'mix.exs', '.git' },
---     filetypes = { 'elixir', 'eelixir', 'heex' },
--- })
--- vim.lsp.enable('expert')
-
--- lspconfig.pylsp.setup({})
--- lspconfig.sqlls.setup {
---     root_dir = lspconfig.util.find_git_ancestor
--- }
+-- PHP
 vim.lsp.config('phpactor', {
-    cmd = { 'phpactor', 'language-server' },
+    cmd = { './phpactor', 'language-server' },
     init_options = {
         ["language_server_phpstan.enabled"] = true,
         ["language_server_psalm.enabled"] = true,
@@ -136,23 +97,29 @@ vim.lsp.config('phpactor', {
     workspace_required = false,
 })
 vim.lsp.enable('phpactor')
--- lspconfig.bashls.setup {}
--- lspconfig.terraformls.setup {}
 
-vim.lsp.config('eslint', {
-    filetypes = { "typescript", "typescriptreact" },
-})
-vim.lsp.enable('eslint')
-
--- lspconfig.eslint.setup {}
--- lspconfig.lemminx.setup {}
---
--- vim.filetype.add {
---     pattern = {
---         ['api.*%.ya?ml'] = 'yaml.openapi',
+-- vim.lsp.config('intelephense', {
+--     cmd = { 'intelephense', '--stdio' },
+--     init_options = {
+--         ["intelephense.maxMemory"] = 8000,
 --     },
--- }
--- lspconfig.vacuum.setup {
---     cmd = { 'vacuum', 'language-server' },
---     filetypes = { 'yaml.openapi', 'json.openapi' },
--- }
+--     filetypes = { 'php' },
+--     root_markers = { "composer.json" },
+--     workspace_required = false,
+-- })
+-- vim.lsp.enable('intelephense')
+
+-- Lua
+vim.lsp.config('lua_ls', {
+    cmd = { 'lua-language-server' },
+    filetypes = { 'lua' },
+})
+vim.lsp.enable('lua_ls')
+
+-- Python
+vim.lsp.config('pylsp', {
+    cmd = { 'pylsp' },
+    filetypes = { 'python' },
+    root_markers = { '.git' },
+})
+vim.lsp.enable('pylsp')
