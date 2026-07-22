@@ -1,7 +1,7 @@
 local M = {}
 local utils = require("my.utils")
 
-vim.api.nvim_create_user_command('PhpCopyClassName', function()
+M.copy_class_name = function()
     local bufnr = vim.api.nvim_get_current_buf()
     local language_tree = vim.treesitter.get_parser(bufnr, "php")
     local syntax_tree = language_tree:parse()
@@ -25,7 +25,69 @@ vim.api.nvim_create_user_command('PhpCopyClassName', function()
     local result = ns .. '\\' .. (class ~= "" and class or (interface ~= "" and interface or enum))
     vim.fn.setreg('+', result)
     print("Classname copied: " .. result)
-end, {})
+end
+
+M.copy_method_name = function()
+    local bufnr = vim.api.nvim_get_current_buf()
+
+    -- Given a node, find the nearest ancestor (starting at itself) whose
+    -- type matches one of the given Lua patterns, then return its name.
+    local function find_named_ancestor(start_node, patterns)
+        local node = start_node
+        while node do
+            local t = node:type()
+            for _, pat in ipairs(patterns) do
+                if t:match(pat) then
+                    local name_node = node:field('name')[1]
+
+                    if not name_node then
+                        for child in node:iter_children() do
+                            if child:named() then
+                                local ct = child:type()
+                                if ct == 'name' or ct == 'identifier'
+                                    or ct == 'property_identifier' or ct == 'field_identifier'
+                                    or ct == 'type_identifier' then
+                                    name_node = child
+                                    break
+                                end
+                            end
+                        end
+                    end
+
+                    if name_node then
+                        return vim.treesitter.get_node_text(name_node, bufnr), node
+                    end
+                end
+            end
+            node = node:parent()
+        end
+        return nil, nil
+    end
+
+    local cursor_node = vim.treesitter.get_node()
+    if not cursor_node then
+        print("No treesitter node found under cursor")
+        return
+    end
+
+    -- 1. Find the enclosing method/function
+    local method_name, method_node = find_named_ancestor(cursor_node, { 'method', 'function' })
+    if not method_name then
+        print("No enclosing method/function found")
+        return
+    end
+
+    -- 2. From the method node's parent upward, find the enclosing type
+    local type_name = find_named_ancestor(
+        method_node:parent(),
+        { 'class', 'interface', 'struct', 'trait', 'enum', 'impl' }
+    )
+
+    local result = type_name and (type_name .. '::' .. method_name) or method_name
+
+    vim.fn.setreg('+', result)
+    print("Copied: " .. result)
+end
 
 vim.api.nvim_create_user_command('PhpJsonToArray', function(args)
     local line_start = 0

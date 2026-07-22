@@ -53,7 +53,8 @@ M.setup = function()
         vim.fn.setreg("+", branch)
         print("Copied: " .. branch)
     end, "Copy Git branch to clipboard")
-    nmap("<leader>yc", "<cmd>PhpCopyClassName<cr>", "Copy PHP class name to clipboard")
+    nmap("<leader>yc", function() require("my.php").copy_class_name() end, "Copy class name to clipboard")
+    nmap("<leader>ym", function() require("my.php").copy_method_name() end, "Copy method name to clipboard")
 
 
     nmap("<leader><leader>", function()
