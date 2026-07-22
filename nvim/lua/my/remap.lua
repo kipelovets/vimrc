@@ -1,17 +1,23 @@
 local os_specific_shortcut = require("my.shortcuts")
 
-local nmap = function(shortcut, command, desc)
-    vim.keymap.set("n", os_specific_shortcut(shortcut), command, { desc = desc, remap = false, silent = true })
-end
-local vmap = function(shortcut, command, desc)
-    vim.keymap.set("v", os_specific_shortcut(shortcut), command, { desc = desc, remap = false, silent = true })
-end
-local tmap = function(shortcut, command, desc)
-    vim.keymap.set("t", os_specific_shortcut(shortcut), command, { desc = desc, remap = false, silent = true })
+local map = function(modes, shortcut, command, desc)
+    if type(shortcut) == "table" then
+        for _, short in ipairs(shortcut) do
+            vim.keymap.set(modes, os_specific_shortcut(short), command, { desc = desc, remap = false, silent = true })
+        end
+        return
+    end
+    vim.keymap.set(modes, os_specific_shortcut(shortcut), command, { desc = desc, remap = false, silent = true })
 end
 
-local map = function(modes, shortcut, command, desc)
-    vim.keymap.set(modes, os_specific_shortcut(shortcut), command, { desc = desc, remap = false, silent = true })
+local nmap = function(shortcut, command, desc)
+    map("n", shortcut, command, desc)
+end
+local vmap = function(shortcut, command, desc)
+    map("v", shortcut, command, desc)
+end
+local tmap = function(shortcut, command, desc)
+    map("t", shortcut, command, desc)
 end
 
 local M = {}
@@ -29,22 +35,26 @@ M.setup = function()
     nmap("N", "Nzzzv")
 
     -- basics
-    vim.keymap.set("n", "<d-j>", "<cmd>m .+1<cr>")
-    vim.keymap.set("n", "<d-k>", "<cmd>m .-2<cr>")
-    vim.keymap.set("i", "<d-j>", "<cmd>m .+1<cr>")
-    vim.keymap.set("i", "<d-k>", "<cmd>m .-2<cr>")
+    map({"n", "i"}, "<d-k>", "<cmd>m .-2<cr>", "Move line down")
+    map({"n", "i"}, "<d-j>", "<cmd>m .+1<cr>", "Move line up")
+
+    local tmuxOverrideChar = "<char-0xe100>"
+    local tmux = function (c) return tmuxOverrideChar .. c end
 
     -- paste without replacing the buffer contents
     vim.keymap.set("x", "<leader>p", [["_dP]])
     -- system clipboard
-    map({ "n", "v" }, "<d-c>", [["+y]], "Copy to system clipboard")
-    map({ "n", "i" }, "<d-v>", [[<Esc>"+p]], "Copy to system clipboard")
-    nmap("<d-c>", '^v$h"+yj')
-    nmap("<d-d>", "yyp")
-    nmap("<d-a>", "ggVG")
+    vmap({"<d-c>", tmux("c")}, [["+y]], "Copy to system clipboard")
+    nmap({"<d-c>", tmux("c")}, '^v$h"+yj', "Copy to system clipboard")
+    map({ "n", "i" }, "<d-v>", [[<Esc>"+p]], "Paste from system clipboard")
+
+    nmap({"<d-d>", tmux("d")}, "yyp", "Duplicate line")
+    nmap({"<d-a>", tmux("a")}, "ggVG", "Select full buffer content")
     nmap("vv", "^v$h")
     nmap("<leader>yl", "<cmd>let @+=expand('%').':'.line('.') | echo 'Copied '.@+<cr>",
         "Copy filename & line number to clipboard")
+    nmap("<leader>yp", "<cmd>let @+=expand('%') | echo 'Copied '.@+<cr>",
+        "Copy file path to clipboard")
     nmap("<leader>yf", "<cmd>let @+=expand('%:t') | echo 'Copied '.@+<cr>",
         "Copy filename to clipboard")
     nmap("<leader>yg", function()
@@ -101,15 +111,13 @@ M.setup = function()
 
     -- Buffers
 
-    map({ "n", "i", "v" }, "<d-s>", "<cmd>w<cr><esc>", "Save")
+    map({ "n", "i", "v" }, {"<d-s>", "<c-s>", tmux("s")}, "<cmd>w<cr><esc>", "Save")
 
-    nmap("<d-left>", "<cmd>BufferLineCyclePrev<cr>", "Buffer: previous")
-    nmap("<c-s-tab>", "<cmd>BufferLineCyclePrev<cr>", "Buffer: previous")
-    nmap("<d-right>", "<cmd>BufferLineCycleNext<cr>", "Buffer: next")
-    nmap("<c-tab>", "<cmd>BufferLineCycleNext<cr>", "Buffer: next")
+    nmap({"<d-left>", "<a-left>", "<c-s-tab>"}, "<cmd>BufferLineCyclePrev<cr>", "Buffer: previous")
+    nmap({"<d-right>", "<a-right>", "<c-tab>"}, "<cmd>BufferLineCycleNext<cr>", "Buffer: next")
 
-    nmap("<d-s-right>", "<cmd>BufferLineMoveNext<cr>", "Buffer: move right")
-    nmap("<d-s-left>", "<cmd>BufferLineMovePrev<cr>", "Buffer: move left")
+    nmap({"<d-s-right>", "<a-s-right>"}, "<cmd>BufferLineMoveNext<cr>", "Buffer: move right")
+    nmap({"<d-s-left>", "<a-s-left>"}, "<cmd>BufferLineMovePrev<cr>", "Buffer: move left")
     nmap("<d-1>", "<Cmd>BufferLineGoToBuffer 1<CR>", "Buffer: select #1")
     nmap("<d-2>", "<Cmd>BufferLineGoToBuffer 2<CR>", "Buffer: select #2")
     nmap("<d-3>", "<Cmd>BufferLineGoToBuffer 3<CR>", "Buffer: select #3")
@@ -140,31 +148,32 @@ M.setup = function()
     nmap("<leader>fp", "<cmd>Telescope project theme=dropdown<cr>", "Telescope: projects")
 
     local builtin = require("telescope.builtin")
-    nmap("<d-p>", builtin.find_files, "Telescope: files")
-    vmap("<d-p>", function()
+    nmap({"<d-p>", "<c-p>", tmux("p")}, builtin.find_files, "Telescope: files")
+
+    vmap({"<d-p>", "<c-p>", tmux("p")}, function()
         local utils = require('my.utils')
         local lines = utils.get_visual_selection()
         print(vim.inspect(lines))
         builtin.find_files({ default_text = lines })
     end, "Telescope: files")
 
-    nmap("<d-s-p>", function()
+    nmap({"<d-s-p>", tmux("<s-p>")}, function() 
         builtin.find_files({ no_ignore = true })
     end, "Telescope: files (no ignore)")
-    vmap("<d-s-p>", function()
+    vmap({"<d-s-p>", tmux("<s-p>")}, function()
         local utils = require('my.utils')
         local lines = utils.get_visual_selection()
         print(vim.inspect(lines))
         builtin.find_files({ default_text = lines, no_ignore = true })
     end, "Telescope: files (no ignore)")
 
-    nmap("<d-s-f>", function()
+    nmap({"<d-s-f>", tmux("<s-f>")}, function()
         local dir = vim.fn.input("Directory to grep: ", "./", "dir")
         local file_glob = vim.fn.input("File glob pattern: ", "*")
         builtin.live_grep({ search_dirs = { dir }, glob_pattern = file_glob })
     end, "Telescope: find in specific dir / glob pattern")
 
-    vmap("<d-s-f>", function()
+    vmap({"<d-s-f>", tmux("<s-f>")}, function()
         local utils = require('my.utils')
         local lines = utils.get_visual_selection()
         print(vim.inspect(lines))
@@ -174,9 +183,9 @@ M.setup = function()
         builtin.live_grep({ search_dirs = { dir }, glob_pattern = file_glob, default_text = lines })
     end, "Telescope: find selected text in specific dir / glob pattern")
 
-    nmap("<d-f>", builtin.live_grep, "Telescope: find in files")
+    nmap({"<d-f>", "<c-f>", tmux("f")}, builtin.live_grep, "Telescope: find in files")
     nmap("<leader>ff", builtin.live_grep, "Telescope: find in files")
-    vmap("<d-f>", function()
+    vmap({"<d-f>", "<c-f>", tmux("f")}, function()
         local utils = require('my.utils')
         local lines = utils.get_visual_selection()
         print(vim.inspect(lines))
@@ -412,10 +421,11 @@ M.setup = function()
         end
     })
 
+    -- Case conversion
     nmap("<leader>cc", "<cmd>TtCamel<cr>", "Convert to camelCase")
     nmap("<leader>cs", "<cmd>TtSnake<cr>", "Convert to snake_case")
 
-
+    -- Jira
     nmap("<leader>jv", ":JiraView<cr>", "View Jira issue")
     nmap("<leader>jo", ":JiraOpen<cr>", "Open Jira issue in browser")
     nmap("<leader>jl", function() require("my.utils").copy_issue() end, "List jiras assigned to me")
