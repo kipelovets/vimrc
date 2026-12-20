@@ -2,7 +2,8 @@ return {
     "NeogitOrg/neogit",
     dependencies = {
         "nvim-lua/plenary.nvim",  -- required
-        "sindrets/diffview.nvim", -- optional - Diff integration
+        -- "sindrets/diffview.nvim", -- optional - Diff integration
+        "dlyongemallo/diffview.nvim",
         "esmuellert/codediff.nvim", -- inline diff viewer
         "nvim-telescope/telescope.nvim", -- optional
         "ibhagwan/fzf-lua",              -- optional
