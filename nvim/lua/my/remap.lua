@@ -370,9 +370,6 @@ M.setup = function()
         vim.cmd("resize 10 | setl winfixheight")
     end, { desc = "NeoRepl" })
 
-    -- markbar is disabled due to problems with ShaDa
-    -- nmap ('<Leader>m', '<plug>ToggleMarkbar')
-
     -- Windows
 
     nmap("<c-h>", "<cmd>wincmd h<cr>", "Window: left")

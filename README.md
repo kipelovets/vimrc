@@ -24,51 +24,9 @@ scoop install neovim neovide ripgrep zig FiraCode-NF-Mono
 # for python
 scoop install python
 ```
-
 # Features
+...
 
-## Directories / Projects
-
-| Plugin                 | Main mappings |
-|------------------------|---------------|
-| alpha                  |               |
-| telescope-project      | <leader>fp    |
-| telescope-file-browser | <leader>fd    |
-| ?session               |               |
-|                        |               |
-
-## Navigation
-
-| Plugin      | Main mappings          |
-|-------------|------------------------|
-| NvimTree    | <leader>t              |
-| Telescope   | <d-p>, <d-f>           |
-| marks       | m:, <leader>fm         |
-| haunt       | <leader>ha, <leader>hl |
-| highlighter | <cr>, [<cr>, f<del>    |
-|             |                        |
-
-
-## Language features
-
-symbols-outline
-refactoring
-
-## Workflow
-
-Neogit
-Fugitive
-Neorepl
-Neotest
-
-## UX
-
-smartq
-
-## Vim
-
-Lazy
-Mason
 
 # Decision log
 
