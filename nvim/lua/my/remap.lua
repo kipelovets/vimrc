@@ -52,11 +52,13 @@ M.setup = function()
     nmap({"<d-a>", tmux("a")}, "ggVG", "Select full buffer content")
     nmap("vv", "^v$h")
     nmap("<leader>yl", "<cmd>let @+=expand('%').':'.line('.') | echo 'Copied '.@+<cr>",
-        "Copy filename & line number to clipboard")
+        "Copy file path & line number to clipboard")
     nmap("<leader>yp", "<cmd>let @+=expand('%') | echo 'Copied '.@+<cr>",
         "Copy file path to clipboard")
     nmap("<leader>yf", "<cmd>let @+=expand('%:t') | echo 'Copied '.@+<cr>",
         "Copy filename to clipboard")
+    nmap("<leader>yp", "<cmd>let @+=expand('%') | echo 'Copied '.@+<cr>",
+        "Copy file path to clipboard")
     nmap("<leader>yg", function()
         local utils  = require("my.utils")
         local branch = utils.get_branch()
