@@ -352,7 +352,7 @@ M.setup = function()
 
     nmap("<leader>pm", function()
         require('my.paste-html').paste_html_as_markdown()
-    end, { desc = "Paste clipboard HTML as Markdown" })
+    end, "Paste clipboard HTML as Markdown" )
 
     vim.keymap.set("n", "g:", function()
         -- get current buffer and window
