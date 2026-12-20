@@ -82,18 +82,33 @@ vim.lsp.config('eslint', {
 vim.lsp.enable('eslint')
 
 -- PHP
+-- PhpActor runs natively on the host (host php 8.5.x matches the container). It only
+-- parses sources + reads vendor/, so it needs no Docker. Cross-package navigation into
+-- ShipMonk\Framework\* works because platform-php is symlinked into vendor/ on the host.
 vim.lsp.config('phpactor', {
-    cmd = { './phpactor', 'language-server' },
+    -- Call the host php explicitly. Do NOT rely on the phar's `#!/usr/bin/env php`
+    -- shebang: inside the monorepo (direnv on) PATH starts with backend/docker/bin, so
+    -- `env php` resolves to the Docker `php` shim, which ships the phar into the container
+    -- where ~/bin/phpactor doesn't exist ("Could not open input file").
+    cmd = { '/opt/homebrew/bin/php', vim.fn.expand('~/bin/phpactor'), 'language-server' },
     init_options = {
-        ["language_server_phpstan.enabled"] = true,
-        ["language_server_psalm.enabled"] = true,
-        ["language_server_php_cs_fixer.enabled"] = true,
+        -- Diagnostics stay in Docker: use `composer check:types:ai` / `check:cs:ai`.
+        -- PhpActor's own phpstan/psalm/cs-fixer plugins would shell out to host tools
+        -- and can't match the project's containerised, custom config, so keep them off.
+        -- auto_config = false stops the startup "enable php-cs-fixer / phpstan?" prompts.
+        ["language_server_configuration.auto_config"] = false,
+        ["language_server_phpstan.enabled"] = false,
+        ["language_server_psalm.enabled"] = false,
+        ["language_server_php_cs_fixer.enabled"] = false,
         ["symfony.enabled"] = true,
         ["phpunit.enabled"] = true,
         ["logging.enabled"] = true,
         ["logging.level"] = "debug",
     },
     filetypes = { 'php' },
+    -- One workspace per backend/ (or any composer package), so each git worktree gets
+    -- its own root and indexes its own vendor/.
+    root_markers = { 'composer.json', '.git' },
     workspace_required = false,
 })
 vim.lsp.enable('phpactor')
