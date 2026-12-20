@@ -123,3 +123,21 @@ vim.lsp.config('pylsp', {
     root_markers = { '.git' },
 })
 vim.lsp.enable('pylsp')
+
+-- lspconfig.vacuum.setup {
+--     cmd = { 'vacuum', 'language-server' },
+--     filetypes = { 'yaml.openapi', 'json.openapi' },
+-- }
+
+vim.filetype.add({
+    extension = {
+        ts = function(_, bufnr)
+            -- bufnr is -1 when matching by filename only (e.g. Neogit hunks)
+            if vim.api.nvim_buf_is_valid(bufnr) then
+                local l1 = vim.api.nvim_buf_get_lines(bufnr, 0, 1, false)[1] or ""
+                if l1:find("<%?xml") then return "xml" end
+            end
+            return "typescript"
+        end,
+    },
+})
