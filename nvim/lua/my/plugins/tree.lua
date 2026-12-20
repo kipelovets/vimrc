@@ -89,19 +89,5 @@ return {
                 end
             end
         })
-
-
-        if not vim.g.neovide then
-            local function open_nvim_tree(data)
-                local real_file = vim.fn.filereadable(data.file) == 1
-
-                if real_file then
-                    return
-                end
-
-                require("nvim-tree.api").tree.toggle({ focus = false, find_file = true, })
-            end
-            vim.api.nvim_create_autocmd({ "VimEnter" }, { callback = open_nvim_tree })
-        end
     end
 }
