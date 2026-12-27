@@ -26,7 +26,7 @@ scoop install python
 ```
 # Features
 
-- Tab indicators in the bufferline show the tab number and the name of the last focused buffer, e.g. `2 Neogit` (`nvim/lua/my/tab-names.lua`)
+- Tab indicators in the bufferline show the tab number and the name of the last focused buffer, e.g. `2 Neogit Status` or `3 Neogit Log` (`nvim/lua/my/tab-names.lua`)
 
 
 # Decision log

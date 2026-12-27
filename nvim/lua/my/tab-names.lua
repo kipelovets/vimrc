@@ -36,11 +36,17 @@ local function truncate(label)
     return vim.fn.strcharpart(label, 0, MAX_LABEL_LENGTH - 1) .. "…"
 end
 
+local function neogit_view_label(filetype)
+    local without_view_suffix = filetype:gsub("View$", "")
+    local spaced_words = without_view_suffix:gsub("(%l)(%u)", "%1 %2")
+    return spaced_words
+end
+
 local function buffer_label(buf)
     local filetype = vim.bo[buf].filetype
     local buftype = vim.bo[buf].buftype
     if vim.startswith(filetype, "Neogit") then
-        return "Neogit"
+        return neogit_view_label(filetype)
     end
     if buftype == "" then
         return vim.fs.basename(vim.api.nvim_buf_get_name(buf))
