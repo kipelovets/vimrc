@@ -104,6 +104,7 @@ function M.config()
             }
         },
     })
+    require("my.tab-names").setup()
 end
 
 return M

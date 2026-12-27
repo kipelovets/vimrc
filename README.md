@@ -25,7 +25,8 @@ scoop install neovim neovide ripgrep zig FiraCode-NF-Mono
 scoop install python
 ```
 # Features
-...
+
+- Tab indicators in the bufferline show the tab number and the name of the last focused buffer, e.g. `2 Neogit` (`nvim/lua/my/tab-names.lua`)
 
 
 # Decision log
